@@ -37,7 +37,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - uses: gowove/reference-tests/.github/actions/run-suite@74bb61bcb603f3f175e4cc7e53e4b5433cea3574 # v0.3.0
+      - uses: gowove/reference-tests/.github/actions/run-suite@fcc3abb595c839864b2d69cf5ed4d456227a9a2d # fix/run-suite-paths, temporary
         with:
           start-command: pnpm start
           app-url: http://localhost:3000
