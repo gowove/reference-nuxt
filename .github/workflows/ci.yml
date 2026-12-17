@@ -24,3 +24,21 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
+
+  suite:
+    # The whole shared suite on Chromium (decision 0020: the Nuxt app runs every test).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: gowove/reference-tests/.github/actions/run-suite@1e3a8afa4f19f569ab41b85f483e99c20a59eab5 # v0.3.1
+        with:
+          start-command: pnpm start
+          app-url: http://localhost:3000
+          browsers: chromium
