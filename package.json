@@ -1,0 +1,34 @@
+{
+  "name": "@gowove/reference-nuxt",
+  "private": true,
+  "type": "module",
+  "description": "The reference app, built in Nuxt 4",
+  "license": "MIT",
+  "packageManager": "pnpm@12.27.0",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "nuxt": "4.7.1",
+    "vue": "3.5.47",
+    "vue-router": "5.6.1"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "1.17.0",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.2.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.4.1"
+  }
+}

@@ -1,0 +1,28 @@
+# Monthly, grouped updates. Updates wait 7 days after a release, matching
+# pnpm's minimumReleaseAge, and are merged deliberately.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    versioning-strategy: increase
+    ignore:
+      # typescript-eslint supports TypeScript up to 6.0. Remove this once it supports 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+    groups:
+      npm:
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ['*']
