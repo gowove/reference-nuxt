@@ -1,0 +1,28 @@
+name: Nightly
+
+# The whole shared suite on every browser, every night (testing.md).
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: gowove/reference-tests/.github/actions/run-suite@74bb61bcb603f3f175e4cc7e53e4b5433cea3574 # v0.3.0
+        with:
+          start-command: pnpm start
+          app-url: http://localhost:3000
+          browsers: chromium firefox webkit
