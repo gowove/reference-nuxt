@@ -4,6 +4,13 @@ savePrefix: ''
 # Never install a version published less than 7 days ago (10,080 minutes).
 minimumReleaseAge: 10080
 
+# Security fixes younger than 7 days (decision 0048). Remove each entry once its
+# version is 7 days old.
+minimumReleaseAgeExclude:
+  # node-forge 1.5.0 (2026-12-27) fixes high-severity advisories, including a
+  # TLS certificate verification bypass; Nuxt's dev server uses it through listhen.
+  - node-forge@1.5.0
+
 # No dependency may run install scripts unless allowBuilds says so, and an
 # unlisted one fails the install.
 strictDepBuilds: true
@@ -14,8 +21,11 @@ allowBuilds:
   esbuild: false
 
 overrides:
+  # Nuxt's listhen asks for node-forge ^1.4.0; force 1.5.0, which fixes its
+  # advisories. Remove once the lockfile resolves 1.5.0 or later on its own.
+  node-forge: 1.5.0
   # Nuxt's build tooling (nitropack > @vercel/nft > @mapbox/node-pre-gyp) asks
   # for tar ^7, which has high-severity advisories. tar is only used there to
   # unpack native add-ons, which this app doesn't have. Remove this once that
   # chain moves to tar 8.
-  tar: 8.0.2
+  tar: 8.2.0
