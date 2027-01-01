@@ -18,6 +18,8 @@ pnpm build && pnpm start    # production
 
 Route rules follow the page spec: All countries is cached for 60 seconds, the About pages are prerendered during the build, and Search renders in the browser only.
 
+Building with `REFERENCE_CACHING=off` leaves the route rules out, for the load-test comparison with caching off (decision 0017).
+
 `pnpm start` reads the countries API's address from `COUNTRIES_API_URL` (default `http://localhost:4000`).
 
 CI runs the shared suite on Chromium for every pull request, and on Chromium, Firefox and WebKit every night, using the `run-suite` action from a pinned release of `reference-tests`. `public/styles.css` is a copy of the shared stylesheet from that release; the suite checks it's unchanged.
