@@ -43,5 +43,6 @@ jobs:
       - uses: gowove/reference-tests/.github/actions/load-test@69d5c61f0863b79a2b0a5614c948429ea955756d # v0.5.0
         with:
           a-name: nuxt
-          a-start: pnpm start
+          # The server directly, not through pnpm, so pnpm's own process isn't measured.
+          a-start: NUXT_PUBLIC_COUNTRIES_API_URL=$COUNTRIES_API_URL exec node .output/server/index.mjs
           rounds: '3'
