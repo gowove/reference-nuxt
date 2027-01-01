@@ -11,6 +11,15 @@ export default defineNuxtConfig({
       link: [{ rel: 'stylesheet', href: '/styles.css' }],
     },
   },
+  // Route rules from the page spec (phase 3).
+  routeRules: {
+    '/countries': { swr: 60 },
+    '/about/**': { prerender: true },
+    '/search': { ssr: false },
+  },
+  nitro: {
+    prerender: { routes: ['/about', '/about/data', '/about/data/sources'] },
+  },
   runtimeConfig: {
     public: {
       // Overridden by NUXT_PUBLIC_COUNTRIES_API_URL; `pnpm start` sets it from
