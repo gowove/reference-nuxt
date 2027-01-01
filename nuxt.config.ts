@@ -1,4 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+// REFERENCE_CACHING=off at build time leaves the route rules out, for the
+// load-test comparison with caching off (decision 0017).
+const caching = process.env.REFERENCE_CACHING !== 'off';
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-17',
   devtools: { enabled: false },
@@ -11,18 +16,16 @@ export default defineNuxtConfig({
       link: [{ rel: 'stylesheet', href: '/styles.css' }],
     },
   },
-  // Route rules from the page spec (phase 3). REFERENCE_CACHING=off at build
-  // time leaves them out, for the comparison with caching off (decision 0017).
-  routeRules:
-    process.env.REFERENCE_CACHING === 'off'
-      ? {}
-      : {
-          '/countries': { swr: 60 },
-          '/about/**': { prerender: true },
-          '/search': { ssr: false },
-        },
+  // Route rules from the page spec (phase 3).
+  routeRules: caching
+    ? {
+        '/countries': { swr: 60 },
+        '/about/**': { prerender: true },
+        '/search': { ssr: false },
+      }
+    : {},
   nitro: {
-    prerender: { routes: ['/about', '/about/data', '/about/data/sources'] },
+    prerender: { routes: caching ? ['/about', '/about/data', '/about/data/sources'] : [] },
   },
   runtimeConfig: {
     public: {
