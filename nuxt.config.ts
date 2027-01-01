@@ -11,12 +11,16 @@ export default defineNuxtConfig({
       link: [{ rel: 'stylesheet', href: '/styles.css' }],
     },
   },
-  // Route rules from the page spec (phase 3).
-  routeRules: {
-    '/countries': { swr: 60 },
-    '/about/**': { prerender: true },
-    '/search': { ssr: false },
-  },
+  // Route rules from the page spec (phase 3). REFERENCE_CACHING=off at build
+  // time leaves them out, for the comparison with caching off (decision 0017).
+  routeRules:
+    process.env.REFERENCE_CACHING === 'off'
+      ? {}
+      : {
+          '/countries': { swr: 60 },
+          '/about/**': { prerender: true },
+          '/search': { ssr: false },
+        },
   nitro: {
     prerender: { routes: ['/about', '/about/data', '/about/data/sources'] },
   },
