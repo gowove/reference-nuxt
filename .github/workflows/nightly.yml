@@ -26,3 +26,22 @@ jobs:
           start-command: pnpm start
           app-url: http://localhost:3000
           browsers: chromium firefox webkit
+
+  load:
+    # The Nuxt app measured on its own until the Wove app exists; then it runs
+    # side by side (decision 0016). Absolute numbers are indicative only.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: gowove/reference-tests/.github/actions/load-test@69d5c61f0863b79a2b0a5614c948429ea955756d # v0.5.0
+        with:
+          a-name: nuxt
+          a-start: pnpm start
+          rounds: '3'
